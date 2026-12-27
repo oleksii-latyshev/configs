@@ -8,7 +8,7 @@ Strict checks for TypeScript projects, imported in a few lines: [Biome](https://
 Needs [Bun](https://bun.sh) 1.3 or later.
 
 ```bash
-bun add -d github:oleksii-latyshev/configs#v1.1.0 @biomejs/biome@~2.6.12 lefthook
+bun add -d github:oleksii-latyshev/configs#v1.2.0 @biomejs/biome@~2.6.12 lefthook
 ```
 
 The tag pins the version. To update, change the tag and install again.
@@ -34,6 +34,29 @@ The tag pins the version. To update, change the tag and install again.
 | `nest` | Parameter decorators and empty constructors; goes last |
 
 The project's own rules win. `biome.json` must be next to `node_modules`: Biome looks for the plugins from there.
+
+Imports are sorted: libraries, aliases (`@/`, `~`, `#`), files next to this one (`./`), then the rest (`../`). Workspace packages look like libraries to Biome. To sort them with the aliases, repeat the groups in the project:
+
+```json
+{
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":BUN:", ":NODE:", ":PACKAGE_WITH_PROTOCOL:", ":PACKAGE:", ":URL:", "!@my-scope/**"],
+              [":ALIAS:", "@my-scope/**"],
+              "./**"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
 
 Effects are allowed by default. To forbid `useEffect`, `useLayoutEffect` and `useInsertionEffect`, also under another name, name the folders and, if you need them, the exceptions:
 

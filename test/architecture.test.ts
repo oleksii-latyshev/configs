@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
-import { check as checkProject } from '../src/check';
 import { cleanup, project } from './fixture';
+import { check as checkProject } from '../src/check';
 
 const CONFIG = {
   areas: ['call', 'words'],

@@ -240,5 +240,21 @@
     "linter": {
       "enabled": false
     }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":BUN:", ":NODE:", ":PACKAGE_WITH_PROTOCOL:", ":PACKAGE:", ":URL:"],
+              ":ALIAS:",
+              "./**"
+            ]
+          }
+        }
+      }
+    }
   }
 }

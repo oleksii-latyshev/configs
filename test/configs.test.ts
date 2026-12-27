@@ -139,6 +139,23 @@ test('formats with the shared style', async () => {
   rmSync(join(project, 'a.ts'));
 });
 
+test('sorts imports: libraries, aliases, neighbours, then the rest', async () => {
+  const sorted = [
+    "import { join } from 'node:path';",
+    "import { a } from '@scope/a';",
+    "import { b } from 'b';",
+    "import { c } from '@/c';",
+    "import { d } from './d';",
+    "import { e } from '../e';",
+    'export const all = [join, a, b, c, d, e];',
+  ];
+  await write('a.ts', `${[...sorted.slice(0, 6).toReversed(), sorted[6]].join('\n')}\n`);
+  run([BIOME, 'check', '--write', 'a.ts']);
+  const lines = (await Bun.file(join(project, 'a.ts')).text()).split('\n').filter(Boolean);
+  rmSync(join(project, 'a.ts'));
+  expect(lines).toEqual(sorted);
+});
+
 test('stops a commit with a problem', async () => {
   const lefthook = join(ROOT, 'node_modules/.bin/lefthook');
   await write('lefthook.yml', `extends:\n  - node_modules/${PACKAGE}/lefthook/biome.yml\n`);

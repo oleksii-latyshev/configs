@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, test } from 'bun:test';
-import { conventionProblems } from '../src/conventions';
 import { cleanup, project } from './fixture';
+import { conventionProblems } from '../src/conventions';
 
 function report(name: string, content: string): string[] {
   return conventionProblems(project({ [name]: content }), [name], 300).map(
