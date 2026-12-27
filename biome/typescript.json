@@ -71,7 +71,8 @@
           "options": {
             "syntax": "shorthand"
           }
-        }
+        },
+        "useReadonlyClassProperties": "error"
       },
       "nursery": {
         "noFloatingPromises": "error",

@@ -35,6 +35,7 @@ beforeAll(async () => {
   mkdirSync(installed, { recursive: true });
   run(['tar', '-xzf', archive, '--strip-components=1', '-C', installed]);
   symlinkSync(join(ROOT, 'node_modules/.bin'), join(project, 'node_modules/.bin'));
+  await write('package.json', { dependencies: { react: '*' } });
   await write('biome.json', {
     extends: ['base', 'typescript', 'react'].map((name) => `${PACKAGE}/biome/${name}`),
     overrides: [
@@ -66,7 +67,30 @@ test.each([
   ['noSkippedTests', 'src/a.test.ts', "test.skip('a', () => b());\n"],
   ['useErrorCause', 'src/a.ts', "try {\n  a();\n} catch (error) {\n  throw new Error('b');\n}\n"],
   ['with `function`', 'src/a.ts', 'export const a = () => 1;\n'],
-  ['Avoid useEffect', 'src/a.ts', 'export function a() {\n  useEffect(b);\n}\n'],
+  [
+    'No effects',
+    'src/a.ts',
+    "import { useEffect as run } from 'react';\n\nexport function a() {\n  run(b);\n}\n",
+  ],
+  ['No effects', 'src/a.ts', 'export function a() {\n  React.useLayoutEffect(b);\n}\n'],
+  [
+    'listener is never removed',
+    'src/a.ts',
+    "export function a() {\n  window.addEventListener('focus', b);\n}\n",
+  ],
+  ['interval never stops', 'src/a.ts', 'export function a() {\n  setInterval(b, 1000);\n}\n'],
+  [
+    'observer never stops',
+    'src/a.ts',
+    'export function a() {\n  return new ResizeObserver(b);\n}\n',
+  ],
+  ['hides the error', 'src/a.ts', 'export function a() {\n  b().catch(() => undefined);\n}\n'],
+  ['hides the error', 'src/a.ts', 'export function a() {\n  return b().catch(() => null);\n}\n'],
+  [
+    'useAtomicUpdates',
+    'src/a.ts',
+    'let total = 0;\n\nexport async function a() {\n  total += await b();\n}\n',
+  ],
   [
     'noReactForwardRef',
     'src/a.tsx',
@@ -84,8 +108,28 @@ test('accepts clean code, and the exceptions of the project', async () => {
   });
   expect((await lint('legacy/a.ts', 'export const a: any = 1;\n')).ok).toBe(true);
   expect(
-    (await lint('src/use-a.ts', 'export function a() {\n  useEffect(b);\n}\n')).output,
-  ).not.toContain('Avoid useEffect');
+    (await lint('src/use-a.ts', "import { useEffect } from 'react';\n\nuseEffect(b);\n")).output,
+  ).not.toContain('No effects');
+});
+
+test('accepts listeners, intervals and observers that stop', async () => {
+  const { output } = await lint(
+    'src/a.ts',
+    `export function a(element: Element) {
+  window.addEventListener('focus', b);
+  document.addEventListener('pointerup', b, { once: true });
+  const ticking = setInterval(b, 1000);
+  const resizing = new ResizeObserver(b);
+  resizing.observe(element);
+  return () => {
+    window.removeEventListener('focus', b);
+    clearInterval(ticking);
+    resizing.disconnect();
+  };
+}
+`,
+  );
+  expect(output).not.toContain('never');
 });
 
 test('formats with the shared style', async () => {

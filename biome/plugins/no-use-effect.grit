@@ -1,8 +1,12 @@
 language js
 
 or {
-  `useEffect($...)`,
-  `React.useEffect($...)`
-} as $call where {
-  register_diagnostic(span=$call, message="Avoid useEffect: derive the value while rendering or act in the event handler; a sync with something outside React goes in a hook file `use-<what>.ts`.", severity="error")
+  JsImport() as $effect where {
+    $effect <: r"(?s).*\buse(?:Layout|Insertion)?Effect\b[^'\"]*['\"]react['\"].*"
+  },
+  `React.useEffect($...)` as $effect,
+  `React.useLayoutEffect($...)` as $effect,
+  `React.useInsertionEffect($...)` as $effect
+} where {
+  register_diagnostic(span=$effect, message="No effects: derive the value while rendering, act in the event handler, reset with a `key`, attach to the DOM in a `ref` callback that returns its cleanup, or put the lifetime into the state library.", severity="error")
 }

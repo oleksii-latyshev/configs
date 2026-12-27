@@ -1,0 +1,17 @@
+language js
+
+`$promise.catch($handler)` as $call where {
+  $handler <: or {
+    `() => undefined`,
+    `() => null`,
+    `() => false`,
+    `() => {}`,
+    `($_) => undefined`,
+    `($_) => null`,
+    `($_) => false`,
+    `($_) => {}`,
+    `constVoid`,
+    `noop`
+  },
+  register_diagnostic(span=$handler, message="This hides the error: handle it, show it, or log why it is safe to go on.", severity="error")
+}

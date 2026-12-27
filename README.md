@@ -8,7 +8,7 @@ Strict checks for TypeScript projects, imported in a few lines: [Biome](https://
 Needs [Bun](https://bun.sh) 1.3 or later.
 
 ```bash
-bun add -d github:oleksii-latyshev/configs#v1.0.0 @biomejs/biome@~2.6.12 lefthook
+bun add -d github:oleksii-latyshev/configs#v1.1.0 @biomejs/biome@~2.6.12 lefthook
 ```
 
 The tag pins the version. To update, change the tag and install again.
@@ -28,14 +28,14 @@ The tag pins the version. To update, change the tag and install again.
 
 | Config | What it adds |
 | :--- | :--- |
-| `base` | Formatting, Biome's recommended rules, no swallowed errors, shadowed names, skipped tests or dead code |
+| `base` | Formatting, Biome's recommended rules, no swallowed errors, leaked listeners, races after `await`, shadowed names, skipped tests or dead code |
 | `typescript` | No `any`, unsafe `as`, enums, default exports or import cycles; 300 lines a file, 80 a function, 4 parameters |
 | `react` | React Compiler rules, no nested components, sorted Tailwind classes from the theme |
 | `nest` | Parameter decorators and empty constructors; goes last |
 
 The project's own rules win. `biome.json` must be next to `node_modules`: Biome looks for the plugins from there.
 
-`useEffect` is allowed by default. To forbid it, name the folders and the exceptions:
+Effects are allowed by default. To forbid `useEffect`, `useLayoutEffect` and `useInsertionEffect`, also under another name, name the folders and, if you need them, the exceptions:
 
 ```json
 {

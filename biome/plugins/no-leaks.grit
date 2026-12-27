@@ -1,0 +1,42 @@
+language js
+
+or {
+  or {
+    `$_.addEventListener($_, $_)`,
+    `$_.addEventListener($_, $_, $options)` where {
+      not $options <: contains or {
+        `once`,
+        `signal`
+      }
+    }
+  } as $start where {
+    not $start <: within or {
+      JsFunctionBody(),
+      JsClassDeclaration()
+    } as $around where { $around <: contains `removeEventListener` },
+    $message = "This listener is never removed: remove it in a cleanup, or pass `{ once: true }` or a `signal`."
+  },
+  `setInterval($...)` as $start where {
+    not $start <: within or {
+      JsFunctionBody(),
+      JsClassDeclaration()
+    } as $around where { $around <: contains `clearInterval` },
+    $message = "This interval never stops: call clearInterval in a cleanup."
+  },
+  `new $observer($...)` as $start where {
+    $observer <: or {
+      `ResizeObserver`,
+      `IntersectionObserver`,
+      `MutationObserver`,
+      `PerformanceObserver`
+    },
+    not $start <: within or {
+      JsFunctionBody(),
+      JsClassDeclaration()
+    } as $around where { $around <: contains `disconnect` },
+    $message = "This observer never stops: call disconnect in a cleanup."
+  }
+} where {
+  $start <: within JsFunctionBody(),
+  register_diagnostic(span=$start, message=$message, severity="error")
+}
