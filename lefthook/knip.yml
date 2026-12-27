@@ -1,0 +1,5 @@
+pre-push:
+  parallel: true
+  jobs:
+    - name: knip
+      run: node_modules/.bin/knip

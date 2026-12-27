@@ -1,0 +1,196 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": ["warn", "error"]
+          }
+        },
+        "noNestedPromises": "error",
+        "noAlert": "error",
+        "noConstantBinaryExpressions": "error",
+        "noDeprecatedImports": "error",
+        "noDuplicateTestHooks": "error",
+        "noEmptyBlockStatements": "error",
+        "noExportsInTest": "error",
+        "noFocusedTests": "error",
+        "noForIn": "error",
+        "noLoopFunc": "error",
+        "noParametersOnlyUsedInRecursion": "error",
+        "noReturnAssign": "error",
+        "noShadow": "error",
+        "noSkippedTests": "error",
+        "noUnassignedVariables": "error",
+        "noUnusedExpressions": "error",
+        "useArraySortCompare": "error",
+        "useAwait": "error",
+        "useErrorMessage": "error",
+        "useIterableCallbackReturn": "error",
+        "useStaticResponseMethods": "error",
+        "noIdenticalTestTitle": "error"
+      },
+      "style": {
+        "useConst": "error",
+        "noParameterAssign": "error",
+        "useBlockStatements": "off",
+        "useTestHooksOnTop": "error",
+        "noCommonJs": "error",
+        "noMultiAssign": "error",
+        "noSubstr": "error",
+        "noUnusedTemplateLiteral": "error",
+        "noUselessElse": "error",
+        "noYodaExpression": "error",
+        "noNegationElse": "error",
+        "useAtIndex": "error",
+        "useCollapsedElseIf": "error",
+        "useCollapsedIf": "error",
+        "useDefaultParameterLast": "error",
+        "useErrorCause": "error",
+        "useExplicitLengthCheck": "error",
+        "useForOf": "error",
+        "useImportsFirst": "error",
+        "useNumberNamespace": "error",
+        "useObjectSpread": "error",
+        "useShorthandAssign": "error",
+        "useSingleVarDeclarator": "error",
+        "useSpreadOverApply": "error",
+        "useSymbolDescription": "error",
+        "useTemplate": "error",
+        "useTestHooksInOrder": "error",
+        "useThrowNewError": "error",
+        "useThrowOnlyError": "error",
+        "useTrimStartEnd": "error",
+        "useNodejsImportProtocol": "error"
+      },
+      "nursery": {
+        "useAwaitThenable": "error",
+        "noBaseToString": "error",
+        "noChainedComparison": "error",
+        "noConstantComparisons": "error",
+        "noDuplicateIfBranches": "error",
+        "noDuplicateLogicalOperands": "error",
+        "noImmediateMutation": "error",
+        "noImpliedEval": "error",
+        "noInvalidFetchOptions": "error",
+        "noMissingThrow": "error",
+        "noMisusedSpread": "error",
+        "noMutableExports": "error",
+        "noNestedSwitch": "error",
+        "noReturnInFinally": "error",
+        "noSelfImport": "error",
+        "noSharedBranchCode": "error",
+        "noSinglePromiseInPromiseMethods": "error",
+        "noUninvokedArrayCallback": "error",
+        "noUnmodifiedLoopCondition": "error",
+        "noUnreadableIife": "error",
+        "noUselessAssignment": "error",
+        "noUselessAwait": "error",
+        "noUselessLengthCheck": "error",
+        "noUselessSpread": "error",
+        "useIncludes": "error",
+        "usePromiseRejectErrors": "error",
+        "useSimplifiedBooleanReturn": "error",
+        "useStringStartsEndsWith": "error"
+      },
+      "complexity": {
+        "noForEach": "error",
+        "noImplicitCoercions": "error",
+        "noUselessCatchBinding": "error",
+        "noUselessReturn": "error",
+        "noUselessStringConcat": "error",
+        "noUselessUndefined": "error",
+        "noUselessUndefinedInitialization": "error",
+        "noUnnecessaryTemplateExpression": "error",
+        "noRedundantDefaultExport": "error",
+        "useArrayFind": "error",
+        "useArraySome": "error",
+        "useMathMinMax": "error",
+        "noUselessTernary": "error"
+      },
+      "correctness": {
+        "noUndeclaredDependencies": "error",
+        "noUnusedVariables": "error",
+        "noUnusedInstantiation": "error",
+        "noPrivateImports": "error",
+        "noConstantMathMinMaxClamp": "error"
+      },
+      "performance": {
+        "noAccumulatingSpread": "error",
+        "noDelete": "error",
+        "noReExportAll": "error"
+      }
+    },
+    "domains": {
+      "test": "recommended",
+      "project": "recommended"
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["tsconfig*.json", ".vscode/*.json"],
+      "json": {
+        "parser": {
+          "allowComments": true
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**", "**/scripts/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUndeclaredEnvVars": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.*", "**/*.spec.*", "**/*.stories.*", "**/test/**", "**/tests/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noEmptyBlockStatements": "off",
+            "useAwait": "off"
+          }
+        }
+      }
+    }
+  ],
+  "json": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
+  }
+}

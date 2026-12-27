@@ -1,0 +1,150 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "plugins": ["./node_modules/@oleksii-latyshev/configs/biome/plugins/function-declarations.grit"],
+  "linter": {
+    "rules": {
+      "complexity": {
+        "useMaxParams": {
+          "level": "error",
+          "options": {
+            "max": 4
+          }
+        },
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 12
+          }
+        },
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": {
+            "maxLines": 80,
+            "skipBlankLines": true
+          }
+        }
+      },
+      "correctness": {
+        "noUnusedImports": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noImportCycles": "error",
+        "noTsIgnore": "error",
+        "noEvolvingTypes": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "noEnum": "error",
+        "noNestedTernary": "error",
+        "noDefaultExport": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"],
+            "requireAscii": true
+          }
+        },
+        "useImportType": "error",
+        "useExportType": "error",
+        "noExcessiveLinesPerFile": {
+          "level": "error",
+          "options": {
+            "maxLines": 300
+          }
+        },
+        "noInferrableTypes": "error",
+        "noNamespace": "error",
+        "noExportedImports": "error",
+        "useAsConstAssertion": "error",
+        "useConsistentMethodSignatures": "error",
+        "useUnifiedTypeSignatures": "error",
+        "noProcessEnv": "error",
+        "useConsistentArrayType": {
+          "level": "error",
+          "options": {
+            "syntax": "shorthand"
+          }
+        }
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error",
+        "noDuplicateTypeConstituents": "error",
+        "noRedundantTypeConstituents": "error",
+        "noUnsafeTypeAssertion": "error",
+        "noUnsafeReturn": "error",
+        "noUnsafeMemberAccess": "error",
+        "noUnsafePlusOperands": "error",
+        "noUselessTypeAssertion": "error",
+        "noMeaninglessVoidOperator": "error",
+        "noMisleadingReturnType": "error",
+        "useNullishCoalescing": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.config.*", "**/*.stories.*", "**/.storybook/**", "**/*.d.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.d.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.*", "**/*.spec.*", "**/*.stories.*", "**/test/**", "**/tests/**"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off"
+          },
+          "nursery": {
+            "noUnsafeTypeAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/*.config.*",
+        "**/config/**",
+        "**/config.ts",
+        "**/env.ts",
+        "**/scripts/**",
+        "scripts/**",
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/*.stories.*",
+        "**/test/**",
+        "**/tests/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    }
+  ]
+}

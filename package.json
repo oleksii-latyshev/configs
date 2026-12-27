@@ -1,0 +1,42 @@
+{
+  "name": "@oleksii-latyshev/configs",
+  "version": "1.0.0",
+  "description": "Strict Biome, TypeScript, Lefthook and architecture checks to import into a project",
+  "license": "MIT",
+  "author": "Oleksii Latyshev",
+  "repository": "github:oleksii-latyshev/configs",
+  "type": "module",
+  "bin": {
+    "check-architecture": "./src/cli.ts"
+  },
+  "exports": {
+    "./biome/*": "./biome/*.json",
+    "./typescript/*": "./typescript/*.json",
+    "./architecture/*": "./architecture/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "architecture",
+    "biome",
+    "lefthook",
+    "src",
+    "typescript"
+  ],
+  "engines": {
+    "bun": ">=1.3"
+  },
+  "scripts": {
+    "link:self": "mkdir -p node_modules/@oleksii-latyshev && ln -sfn ../.. node_modules/@oleksii-latyshev/configs",
+    "check": "bun run link:self && biome check --error-on-warnings . && tsc && bun src/cli.ts",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "@biomejs/biome": "~2.6.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "1.4.5",
+    "lefthook": "2.3.3",
+    "typescript": "7.1.2"
+  }
+}

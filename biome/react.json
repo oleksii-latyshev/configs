@@ -1,0 +1,52 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noReactForwardRef": "error",
+        "noReactStringRefs": "error"
+      },
+      "correctness": {
+        "noNestedComponentDefinitions": "error",
+        "noReactPropAssignments": "error",
+        "noComponentHookFactories": "error",
+        "useUniqueElementIds": "error"
+      },
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "noReactDirectStateMutation": "error",
+        "noReactObjectTypeAsDefaultProp": "error",
+        "noTailwindConflictingClasses": "error",
+        "noTailwindRawColors": "error",
+        "noTailwindLegacyUtilities": "error",
+        "useTailwindShorthandClasses": "error",
+        "useTailwindVariablesShorthand": "error",
+        "useReactCompiler": "error"
+      },
+      "style": {
+        "useFragmentSyntax": "error",
+        "useReactFunctionComponents": "error",
+        "useSelfClosingElements": "error",
+        "useConsistentCurlyBraces": "error"
+      }
+    },
+    "domains": {
+      "react": "recommended"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.test.*", "**/*.spec.*", "**/*.stories.*", "**/test/**", "**/tests/**"],
+      "linter": {
+        "rules": {
+          "nursery": {
+            "useReactCompiler": "off"
+          }
+        }
+      }
+    }
+  ]
+}

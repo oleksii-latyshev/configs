@@ -1,0 +1,12 @@
+language js
+
+or {
+  `const $name = $value`,
+  `const $name: $type = $value`
+} where {
+  $value <: or {
+    JsArrowFunctionExpression(),
+    JsFunctionExpression()
+  },
+  register_diagnostic(span=$name, message="Declare named functions with `function`, not a const arrow or function expression.", severity="error")
+}

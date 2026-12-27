@@ -1,0 +1,20 @@
+{
+  "layers": [
+    ["packages/**", "{apps,services}/**"],
+    ["**/src/shared/**", "**/src/features/**", "**/src/app/**"]
+  ],
+  "sides": [
+    {
+      "path": "{src,app}/features"
+    },
+    {
+      "path": "{apps,packages,services}/*/src/features"
+    }
+  ],
+  "shared": ["shared"],
+  "limits": {
+    "entries": 12,
+    "lines": 300
+  },
+  "ignore": ["**/generated/**", "**/gen/**"]
+}
